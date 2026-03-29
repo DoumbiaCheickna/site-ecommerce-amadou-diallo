@@ -1,0 +1,202 @@
+<div class="min-h-screen bg-gradient-to-br from-orange-50 via-yellow-50 to-pink-50">
+  <!-- Hero Section Compact -->
+  <section class="bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 text-white py-12">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-3">Bazin E-Commerce</h1>
+      <p class="text-lg md:text-xl">Collection exclusive de bazins de qualité premium</p>
+    </div>
+  </section>
+
+  <!-- Filtres de Catégories -->
+  <section class="bg-gradient-to-r from-white via-yellow-50 to-orange-50 shadow-lg sticky top-16 z-40 border-b-2 border-yellow-300">
+    <div class="container mx-auto px-4 py-4">
+      <div class="flex flex-wrap gap-3 justify-center">
+        <button
+          *ngFor="let category of categories"
+          (click)="filterByType(category.value)"
+          [class.bg-gradient-to-r]="selectedType() === category.value"
+          [class.from-purple-600]="selectedType() === category.value"
+          [class.to-pink-600]="selectedType() === category.value"
+          [class.text-white]="selectedType() === category.value"
+          [class.shadow-lg]="selectedType() === category.value"
+          [class.scale-110]="selectedType() === category.value"
+          [class.bg-white]="selectedType() !== category.value"
+          [class.text-gray-700]="selectedType() !== category.value"
+          [class.border-2]="selectedType() !== category.value"
+          [class.border-purple-300]="selectedType() !== category.value"
+          class="px-6 py-2.5 rounded-full font-medium transition-all hover:shadow-xl transform hover:scale-105 flex items-center gap-2">
+          <span class="text-lg">{{ category.icon }}</span>
+          <span>{{ category.label }}</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grille de Produits -->
+  <section class="py-8">
+    <div class="container mx-auto px-4">
+      <!-- Loader -->
+      <div *ngIf="isLoading()" class="text-center py-20">
+        <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-yellow-600"></div>
+        <p class="mt-4 text-gray-600">Chargement des produits...</p>
+      </div>
+
+      <!-- Titre de la section -->
+      <div *ngIf="!isLoading()" class="mb-8">
+        <h2 class="text-3xl font-bold text-gray-800">
+          {{ selectedType() === 'all' ? 'Tous nos produits' : 'Produits sélectionnés' }}
+        </h2>
+        <p class="text-gray-600 mt-2">{{ filteredProducts().length }} article(s) disponible(s)</p>
+      </div>
+
+      <!-- Grille de produits -->
+      <div *ngIf="!isLoading()" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div
+          *ngFor="let product of filteredProducts()"
+          class="bg-gradient-to-br from-white via-yellow-50 to-orange-50 rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer group border-2 border-transparent hover:border-purple-400">
+          
+          <!-- Image du produit -->
+          <div class="relative overflow-hidden bg-gradient-to-br from-purple-100 to-pink-100 h-72" (click)="viewProduct(product.id)">
+            <img
+              [src]="product.images[0]"
+              [alt]="product.name"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            
+            <!-- Badge promo -->
+            <div *ngIf="product.discountPrice" class="absolute top-3 right-3 bg-gradient-to-r from-red-500 to-pink-500 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg animate-bounce">
+              -{{ ((product.price - product.discountPrice!) / product.price * 100).toFixed(0) }}%
+            </div>
+            
+            <!-- Badge stock faible -->
+            <div *ngIf="product.stock < 10 && product.stock > 0" class="absolute top-3 left-3 bg-gradient-to-r from-orange-500 to-yellow-500 text-white px-3 py-1 rounded-full text-xs font-semibold shadow-lg">
+              Plus que {{ product.stock }} en stock!
+            </div>
+            
+            <!-- Badge rupture de stock -->
+            <div *ngIf="product.stock === 0" class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+              <span class="bg-red-600 text-white px-6 py-3 rounded-lg font-bold text-lg">Rupture de stock</span>
+            </div>
+          </div>
+
+          <!-- Informations du produit -->
+          <div class="p-5" (click)="viewProduct(product.id)">
+            <!-- Type et marque -->
+            <div class="flex items-center justify-between mb-2">
+              <span class="inline-block bg-gradient-to-r from-yellow-400 to-orange-500 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-md">
+                {{ product.type }}
+              </span>
+              <span class="text-xs text-purple-600 font-bold">{{ product.brand }}</span>
+            </div>
+
+            <!-- Nom du produit -->
+            <h3 class="text-lg font-bold text-gray-800 mb-2 line-clamp-2 group-hover:text-purple-600 transition">
+              {{ product.name }}
+            </h3>
+
+            <!-- Description -->
+            <p class="text-sm text-gray-600 mb-3 line-clamp-2">{{ product.description }}</p>
+
+            <!-- Évaluation -->
+            <div class="flex items-center gap-2 mb-3">
+              <div class="flex text-yellow-500">
+                <span *ngFor="let star of [1,2,3,4,5]">{{ star <= product.rating ? '⭐' : '☆' }}</span>
+              </div>
+              <span class="text-sm text-gray-600">({{ product.rating }}/5)</span>
+            </div>
+
+            <!-- Couleurs disponibles -->
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs text-gray-700 font-medium">🎨 Couleurs:</span>
+              <div class="flex gap-1">
+                <span *ngFor="let color of product.colors.slice(0, 3)" 
+                      class="inline-block bg-gradient-to-r from-purple-200 to-pink-200 text-purple-800 text-xs px-2 py-0.5 rounded-full font-medium">
+                  {{ color }}
+                </span>
+                <span *ngIf="product.colors.length > 3" class="text-xs text-purple-600 font-semibold">+{{ product.colors.length - 3 }}</span>
+              </div>
+            </div>
+
+            <!-- Tailles disponibles -->
+            <div class="flex items-center gap-2 mb-4">
+              <span class="text-xs text-gray-700 font-medium">📏 Tailles:</span>
+              <div class="flex gap-1">
+                <span *ngFor="let size of product.sizes" 
+                      class="inline-block border-2 border-orange-400 bg-orange-50 text-orange-700 text-xs px-2 py-0.5 rounded font-semibold">
+                  {{ size }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Prix et Actions -->
+            <div class="border-t border-purple-200 pt-4">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <div *ngIf="product.discountPrice" class="text-sm text-gray-500 line-through">
+                    {{ product.price | currency:'XOF':'symbol':'1.0-0' }}
+                  </div>
+                  <div class="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                    {{ (product.discountPrice || product.price) | currency:'XOF':'symbol':'1.0-0' }}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Boutons d'action -->
+              <div class="flex flex-col gap-2">
+                <button
+                  (click)="viewProduct(product.id); $event.stopPropagation()"
+                  class="w-full bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white px-4 py-3 rounded-lg font-bold transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-2">
+                  <span class="text-xl">👁️</span>
+                  <span>Voir les détails</span>
+                </button>
+                <button
+                  *ngIf="product.stock > 0"
+                  (click)="quickAddToCart(product, $event)"
+                  class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-4 py-3 rounded-lg font-bold transition-all transform hover:scale-105 flex items-center justify-center gap-2 shadow-lg hover:shadow-xl">
+                  <span class="text-xl">🛒</span>
+                  <span>Ajouter au panier</span>
+                </button>
+                <button
+                  *ngIf="product.stock === 0"
+                  disabled
+                  class="w-full bg-gray-400 text-white px-4 py-3 rounded-lg font-bold cursor-not-allowed opacity-50">
+                  Rupture de stock
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Message si aucun produit -->
+      <div *ngIf="!isLoading() && filteredProducts().length === 0" class="text-center py-20">
+        <div class="text-6xl mb-4">📦</div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-2">Aucun produit trouvé</h3>
+        <p class="text-gray-600">Essayez de sélectionner une autre catégorie</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Features -->
+  <section class="bg-gradient-to-br from-purple-100 via-pink-100 to-orange-100 py-16 mt-12">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Pourquoi nous choisir ?</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center p-8 rounded-xl bg-gradient-to-br from-purple-400 to-pink-400 text-white hover:scale-105 transition-transform shadow-xl">
+          <div class="text-6xl mb-4">🚚</div>
+          <h3 class="text-xl font-bold mb-3">Livraison rapide</h3>
+          <p class="text-purple-100">Livraison à domicile partout au Sénégal en 48-72h</p>
+        </div>
+        <div class="text-center p-8 rounded-xl bg-gradient-to-br from-pink-400 to-orange-400 text-white hover:scale-105 transition-transform shadow-xl">
+          <div class="text-6xl mb-4">💳</div>
+          <h3 class="text-xl font-bold mb-3">Paiement sécurisé</h3>
+          <p class="text-orange-100">Wave, Orange Money, Carte bancaire - Tous vos modes de paiement</p>
+        </div>
+        <div class="text-center p-8 rounded-xl bg-gradient-to-br from-orange-400 to-yellow-400 text-white hover:scale-105 transition-transform shadow-xl">
+          <div class="text-6xl mb-4">✨</div>
+          <h3 class="text-xl font-bold mb-3">Qualité garantie</h3>
+          <p class="text-yellow-100">Produits authentiques de marques reconnues</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

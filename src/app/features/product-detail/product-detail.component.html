@@ -1,0 +1,191 @@
+<div class="min-h-screen bg-gradient-to-br from-orange-50 via-purple-50 to-pink-50">
+  <!-- Fil d'ariane -->
+  <div class="bg-white border-b-2 border-purple-200">
+    <div class="container mx-auto px-4 py-3">
+      <div class="flex items-center gap-2 text-sm">
+        <a routerLink="/home" class="text-purple-600 hover:text-purple-800 font-medium">🏠 Accueil</a>
+        <span class="text-gray-400">/</span>
+        <a routerLink="/products" class="text-purple-600 hover:text-purple-800 font-medium">Produits</a>
+        <span class="text-gray-400">/</span>
+        <span class="text-gray-600">{{ product()?.name }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="product()" class="container mx-auto px-4 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+      <!-- Section Images -->
+      <div class="space-y-4">
+        <!-- Image principale -->
+        <div class="bg-gradient-to-br from-purple-100 to-pink-100 rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+          <img 
+            [src]="product()!.images[selectedImageIndex]" 
+            [alt]="product()!.name" 
+            class="w-full h-[500px] object-cover">
+        </div>
+        
+        <!-- Miniatures -->
+        <div class="flex gap-3 justify-center">
+          <div *ngFor="let image of product()!.images; let i = index" 
+               (click)="selectImage(i)"
+               [class.border-purple-600]="i === selectedImageIndex"
+               [class.scale-110]="i === selectedImageIndex"
+               [class.border-gray-300]="i !== selectedImageIndex"
+               class="w-24 h-24 border-4 rounded-lg cursor-pointer overflow-hidden transition-all transform hover:scale-105 shadow-lg">
+            <img [src]="image" [alt]="product()!.name" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Détails -->
+      <div class="bg-white rounded-2xl shadow-2xl p-8 border-2 border-purple-200">
+        <!-- Badge de réduction -->
+        <div *ngIf="product()!.discountPrice" class="inline-block bg-gradient-to-r from-red-500 to-pink-500 text-white px-4 py-2 rounded-full text-sm font-bold mb-4 animate-pulse">
+          -{{ ((product()!.price - product()!.discountPrice!) / product()!.price * 100).toFixed(0) }}% DE RÉDUCTION
+        </div>
+
+        <!-- Titre et marque -->
+        <h1 class="text-4xl font-bold mb-3 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+          {{ product()!.name }}
+        </h1>
+        <div class="flex items-center gap-3 mb-6">
+          <span class="inline-block bg-gradient-to-r from-orange-500 to-yellow-500 text-white text-sm font-semibold px-4 py-1 rounded-full">
+            {{ product()!.brand }}
+          </span>
+          <span class="inline-block bg-gradient-to-r from-purple-500 to-pink-500 text-white text-sm font-semibold px-4 py-1 rounded-full">
+            {{ product()!.type }}
+          </span>
+        </div>
+
+        <!-- Évaluation -->
+        <div class="flex items-center gap-2 mb-6">
+          <div class="flex text-yellow-500 text-xl">
+            <span *ngFor="let star of [1,2,3,4,5]">{{ star <= product()!.rating ? '⭐' : '☆' }}</span>
+          </div>
+          <span class="text-gray-600 font-medium">({{ product()!.rating }}/5)</span>
+        </div>
+        
+        <!-- Prix -->
+        <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-6 mb-6 border-2 border-purple-200">
+          <div class="flex items-center gap-4">
+            <div>
+              <p class="text-sm text-gray-600 mb-1">Prix</p>
+              <span class="text-4xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                {{ (product()!.discountPrice || product()!.price) | currency:'XOF':'symbol':'1.0-0' }}
+              </span>
+            </div>
+            <div *ngIf="product()!.discountPrice">
+              <p class="text-sm text-gray-500 mb-1">Prix initial</p>
+              <span class="text-2xl text-gray-500 line-through">
+                {{ product()!.price | currency:'XOF':'symbol':'1.0-0' }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-6">
+          <h3 class="text-lg font-bold text-gray-800 mb-2">📝 Description</h3>
+          <p class="text-gray-700 leading-relaxed">{{ product()!.description }}</p>
+        </div>
+
+        <!-- Taille -->
+        <div class="mb-6">
+          <label class="block text-lg font-bold text-gray-800 mb-3">📏 Taille</label>
+          <div class="flex flex-wrap gap-2">
+            <button *ngFor="let size of product()!.sizes"
+                    (click)="selectedSize = size"
+                    [class.bg-gradient-to-r]="selectedSize === size"
+                    [class.from-purple-600]="selectedSize === size"
+                    [class.to-pink-600]="selectedSize === size"
+                    [class.text-white]="selectedSize === size"
+                    [class.scale-110]="selectedSize === size"
+                    [class.shadow-lg]="selectedSize === size"
+                    [class.bg-white]="selectedSize !== size"
+                    [class.border-2]="selectedSize !== size"
+                    [class.border-purple-300]="selectedSize !== size"
+                    class="px-6 py-3 rounded-lg font-bold transition-all transform hover:scale-105 hover:shadow-lg">
+              {{ size }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Couleur -->
+        <div class="mb-6">
+          <label class="block text-lg font-bold text-gray-800 mb-3">🎨 Couleur</label>
+          <div class="flex flex-wrap gap-2">
+            <button *ngFor="let color of product()!.colors"
+                    (click)="selectedColor = color"
+                    [class.bg-gradient-to-r]="selectedColor === color"
+                    [class.from-purple-600]="selectedColor === color"
+                    [class.to-pink-600]="selectedColor === color"
+                    [class.text-white]="selectedColor === color"
+                    [class.scale-110]="selectedColor === color"
+                    [class.shadow-lg]="selectedColor === color"
+                    [class.bg-white]="selectedColor !== color"
+                    [class.border-2]="selectedColor !== color"
+                    [class.border-purple-300]="selectedColor !== color"
+                    class="px-6 py-3 rounded-lg font-bold transition-all transform hover:scale-105 hover:shadow-lg">
+              {{ color }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Quantité -->
+        <div class="mb-6">
+          <label class="block text-lg font-bold text-gray-800 mb-3">🔢 Quantité</label>
+          <div class="flex items-center gap-4">
+            <button (click)="quantity = quantity > 1 ? quantity - 1 : 1" 
+                    class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-2xl font-bold rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all transform hover:scale-110 shadow-lg">
+              -
+            </button>
+            <input type="number" [(ngModel)]="quantity" min="1" [max]="product()!.stock"
+                   class="w-24 text-center text-2xl font-bold border-2 border-purple-300 rounded-lg px-4 py-3 focus:border-purple-500 focus:outline-none">
+            <button (click)="quantity = quantity < product()!.stock ? quantity + 1 : quantity" 
+                    class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 text-white text-2xl font-bold rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all transform hover:scale-110 shadow-lg">
+              +
+            </button>
+          </div>
+        </div>
+
+        <!-- Stock -->
+        <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-4 mb-6 border-2 border-green-200">
+          <p class="flex items-center gap-2 text-green-700 font-bold">
+            <span *ngIf="product()!.stock > 0">✅ En stock</span>
+            <span *ngIf="product()!.stock === 0">❌ Rupture de stock</span>
+            <span *ngIf="product()!.stock > 0">({{ product()!.stock }} disponibles)</span>
+          </p>
+        </div>
+
+        <!-- Boutons d'action -->
+        <div class="space-y-3">
+          <button (click)="addToCart()" 
+                  [disabled]="!selectedSize || !selectedColor || product()!.stock === 0"
+                  class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 rounded-lg text-lg font-bold hover:from-purple-700 hover:to-pink-700 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed transition-all transform hover:scale-105 shadow-xl flex items-center justify-center gap-3">
+            <span class="text-2xl">🛒</span>
+            <span>Ajouter au panier</span>
+          </button>
+
+          <button (click)="router.navigate(['/products'])" 
+                  class="w-full bg-white border-2 border-purple-300 text-purple-600 py-4 rounded-lg text-lg font-bold hover:bg-purple-50 transition-all flex items-center justify-center gap-3">
+            <span class="text-2xl">←</span>
+            <span>Retour aux produits</span>
+          </button>
+        </div>
+
+        <!-- Messages d'alerte -->
+        <div *ngIf="!selectedSize || !selectedColor" class="mt-4 bg-orange-50 border-2 border-orange-200 rounded-lg p-4">
+          <p class="text-orange-700 font-medium text-center">
+            ⚠️ Veuillez sélectionner une taille et une couleur
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loader -->
+  <div *ngIf="!product()" class="container mx-auto px-4 py-20 text-center">
+    <div class="inline-block animate-spin rounded-full h-16 w-16 border-b-4 border-purple-600"></div>
+    <p class="mt-4 text-gray-600 text-lg">Chargement du produit...</p>
+  </div>
+</div>

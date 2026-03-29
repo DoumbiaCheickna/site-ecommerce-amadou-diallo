@@ -1,0 +1,97 @@
+<div class="min-h-screen flex flex-col">
+  <!-- Header / Navigation -->
+  <header class="bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 shadow-lg sticky top-0 z-50">
+    <nav class="container mx-auto px-4 py-4">
+      <div class="flex justify-between items-center">
+        <!-- Logo -->
+        <a routerLink="/home" class="text-2xl font-bold text-white drop-shadow-lg">
+          🌟 Diallo Bazin
+        </a>
+
+        <!-- Navigation Links -->
+        <div class="hidden md:flex items-center gap-6">
+          <a routerLink="/home" class="text-white hover:text-yellow-200 transition font-medium">Accueil</a>
+          <a routerLink="/products" class="text-white hover:text-yellow-200 transition font-medium">Produits</a>
+          
+          @if (currentUser | async; as user) {
+            @if (user) {
+              <a routerLink="/account" class="text-white hover:text-yellow-200 transition font-medium">Mon Compte</a>
+              <a routerLink="/orders" class="text-white hover:text-yellow-200 transition font-medium">Mes Commandes</a>
+              @if (user.role === 'admin' || user.role === 'moderator') {
+                <a routerLink="/admin" class="text-yellow-300 hover:text-yellow-100 transition font-bold">
+                  🔧 Administration
+                </a>
+              }
+            }
+          }
+        </div>
+
+        <!-- Cart & Actions -->
+        <div class="flex items-center gap-4">
+          <!-- Panier -->
+          <a routerLink="/cart" class="relative hover:scale-110 transition-transform">
+            <span class="text-3xl">🛒</span>
+            <span *ngIf="cart().totalItems > 0" 
+                  class="absolute -top-2 -right-2 bg-yellow-400 text-gray-900 text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center shadow-lg animate-pulse">
+              {{ cart().totalItems }}
+            </span>
+          </a>
+          
+          <!-- Menu Utilisateur -->
+          @if (currentUser | async; as user) {
+            @if (user) {
+              <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2">
+                <span class="text-white font-medium hidden sm:inline">{{ user.firstName }}</span>
+                <a routerLink="/account" class="text-2xl hover:scale-110 transition-transform">👤</a>
+              </div>
+            }
+          } @else {
+            <a routerLink="/admin/login" 
+               class="bg-white text-purple-600 px-4 py-2 rounded-full font-bold hover:bg-yellow-200 transition shadow-lg">
+              Connexion
+            </a>
+          }
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <router-outlet />
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-br from-gray-900 via-purple-900 to-pink-900 text-white py-8 mt-12 shadow-2xl">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4 text-yellow-300">🌟 Bazin E-Commerce</h3>
+          <p class="text-gray-300">Votre boutique en ligne pour les bazins de qualité premium</p>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-3 text-yellow-300">Liens rapides</h4>
+          <ul class="space-y-2 text-gray-300">
+            <li><a routerLink="/products" class="hover:text-yellow-300 transition">Produits</a></li>
+            <li><a routerLink="/account" class="hover:text-yellow-300 transition">Mon Compte</a></li>
+            <li><a routerLink="/orders" class="hover:text-yellow-300 transition">Mes Commandes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-3 text-yellow-300">Contact</h4>
+          <ul class="space-y-2 text-gray-300">
+            <li>📧 contact@bazin-ecommerce.com</li>
+            <li>📱 +221 XX XXX XX XX</li>
+            <li>📍 Dakar, Sénégal</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-pink-700 mt-8 pt-6 text-center text-gray-300">
+        <p>© 2026 Bazin E-Commerce. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notifications -->
+  <app-toast />
+</div>

@@ -1,0 +1,339 @@
+<div class="min-h-screen bg-gradient-to-br from-orange-50 via-purple-50 to-pink-50">
+  <!-- Header -->
+  <div class="bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500 text-white py-12">
+    <div class="container mx-auto px-4">
+      <h1 class="text-4xl font-bold mb-2">👤 Mon Compte</h1>
+      <p class="text-lg">Gérez vos informations personnelles et vos préférences</p>
+    </div>
+  </div>
+
+  <div class="container mx-auto px-4 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+      <!-- Sidebar -->
+      <div class="lg:col-span-1">
+        <div class="bg-gradient-to-br from-white via-purple-50 to-pink-50 rounded-xl shadow-lg p-6 sticky top-24">
+          <!-- Avatar et infos -->
+          <div class="text-center mb-6">
+            <img 
+              [src]="user().avatar" 
+              [alt]="user().firstName + ' ' + user().lastName"
+              class="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-purple-400 shadow-lg">
+            <h2 class="text-xl font-bold text-gray-800">{{ user().firstName }} {{ user().lastName }}</h2>
+            <p class="text-sm text-gray-600">{{ user().email }}</p>
+            <div class="mt-4 inline-block bg-gradient-to-r from-purple-600 to-pink-600 text-white text-xs px-4 py-1 rounded-full font-semibold">
+              ⭐ Membre VIP
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-2 gap-3 mb-6">
+            <div class="bg-gradient-to-br from-purple-100 to-pink-100 rounded-lg p-3 text-center">
+              <div class="text-2xl font-bold text-purple-600">{{ user().totalOrders }}</div>
+              <div class="text-xs text-gray-600">Commandes</div>
+            </div>
+            <div class="bg-gradient-to-br from-orange-100 to-yellow-100 rounded-lg p-3 text-center">
+              <div class="text-2xl font-bold text-orange-600">{{ user().totalSpent | currency:'XOF':'symbol':'1.0-0' }}</div>
+              <div class="text-xs text-gray-600">Dépensé</div>
+            </div>
+          </div>
+
+          <!-- Menu -->
+          <nav class="space-y-2">
+            <button 
+              (click)="switchTab('profile')"
+              [class.bg-gradient-to-r]="activeTab() === 'profile'"
+              [class.from-purple-600]="activeTab() === 'profile'"
+              [class.to-pink-600]="activeTab() === 'profile'"
+              [class.text-white]="activeTab() === 'profile'"
+              [class.shadow-md]="activeTab() === 'profile'"
+              [class.bg-white]="activeTab() !== 'profile'"
+              [class.text-gray-700]="activeTab() !== 'profile'"
+              [class.hover:bg-purple-50]="activeTab() !== 'profile'"
+              class="w-full text-left px-4 py-3 rounded-lg font-medium transition-all flex items-center gap-3">
+              <span>👤</span>
+              <span>Profil</span>
+            </button>
+
+            <button 
+              (click)="switchTab('security')"
+              [class.bg-gradient-to-r]="activeTab() === 'security'"
+              [class.from-purple-600]="activeTab() === 'security'"
+              [class.to-pink-600]="activeTab() === 'security'"
+              [class.text-white]="activeTab() === 'security'"
+              [class.shadow-md]="activeTab() === 'security'"
+              [class.bg-white]="activeTab() !== 'security'"
+              [class.text-gray-700]="activeTab() !== 'security'"
+              [class.hover:bg-purple-50]="activeTab() !== 'security'"
+              class="w-full text-left px-4 py-3 rounded-lg font-medium transition-all flex items-center gap-3">
+              <span>🔒</span>
+              <span>Sécurité</span>
+            </button>
+
+            <button 
+              (click)="switchTab('addresses')"
+              [class.bg-gradient-to-r]="activeTab() === 'addresses'"
+              [class.from-purple-600]="activeTab() === 'addresses'"
+              [class.to-pink-600]="activeTab() === 'addresses'"
+              [class.text-white]="activeTab() === 'addresses'"
+              [class.shadow-md]="activeTab() === 'addresses'"
+              [class.bg-white]="activeTab() !== 'addresses'"
+              [class.text-gray-700]="activeTab() !== 'addresses'"
+              [class.hover:bg-purple-50]="activeTab() !== 'addresses'"
+              class="w-full text-left px-4 py-3 rounded-lg font-medium transition-all flex items-center gap-3">
+              <span>📍</span>
+              <span>Adresses</span>
+            </button>
+
+            <button 
+              (click)="switchTab('preferences')"
+              [class.bg-gradient-to-r]="activeTab() === 'preferences'"
+              [class.from-purple-600]="activeTab() === 'preferences'"
+              [class.to-pink-600]="activeTab() === 'preferences'"
+              [class.text-white]="activeTab() === 'preferences'"
+              [class.shadow-md]="activeTab() === 'preferences'"
+              [class.bg-white]="activeTab() !== 'preferences'"
+              [class.text-gray-700]="activeTab() !== 'preferences'"
+              [class.hover:bg-purple-50]="activeTab() !== 'preferences'"
+              class="w-full text-left px-4 py-3 rounded-lg font-medium transition-all flex items-center gap-3">
+              <span>⚙️</span>
+              <span>Préférences</span>
+            </button>
+
+            <a 
+              routerLink="/orders"
+              class="w-full text-left px-4 py-3 rounded-lg font-medium transition-all flex items-center gap-3 bg-white text-gray-700 hover:bg-purple-50">
+              <span>📦</span>
+              <span>Mes Commandes</span>
+            </a>
+
+            <button 
+              (click)="logout()"
+              class="w-full text-left px-4 py-3 rounded-lg font-medium transition-all flex items-center gap-3 bg-red-50 text-red-600 hover:bg-red-100">
+              <span>🚪</span>
+              <span>Déconnexion</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="lg:col-span-3">
+        <!-- Profil -->
+        <div *ngIf="activeTab() === 'profile'" class="bg-gradient-to-br from-white via-yellow-50 to-orange-50 rounded-xl shadow-lg p-8">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">📝 Informations Personnelles</h2>
+            <button 
+              *ngIf="!isEditing()"
+              (click)="toggleEdit()"
+              class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-2 rounded-lg font-medium hover:from-purple-700 hover:from-pink-700 transition-all transform hover:scale-105 shadow-md">
+              ✏️ Modifier
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Prénom</label>
+              <input 
+                type="text" 
+                [(ngModel)]="user().firstName"
+                [disabled]="!isEditing()"
+                [class.bg-gray-100]="!isEditing()"
+                class="w-full px-4 py-3 border-2 border-purple-300 rounded-lg focus:border-purple-500 outline-none transition">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Nom</label>
+              <input 
+                type="text" 
+                [(ngModel)]="user().lastName"
+                [disabled]="!isEditing()"
+                [class.bg-gray-100]="!isEditing()"
+                class="w-full px-4 py-3 border-2 border-purple-300 rounded-lg focus:border-purple-500 outline-none transition">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+              <input 
+                type="email" 
+                [(ngModel)]="user().email"
+                [disabled]="!isEditing()"
+                [class.bg-gray-100]="!isEditing()"
+                class="w-full px-4 py-3 border-2 border-purple-300 rounded-lg focus:border-purple-500 outline-none transition">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Téléphone</label>
+              <input 
+                type="tel" 
+                [(ngModel)]="user().phone"
+                [disabled]="!isEditing()"
+                [class.bg-gray-100]="!isEditing()"
+                class="w-full px-4 py-3 border-2 border-purple-300 rounded-lg focus:border-purple-500 outline-none transition">
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Adresse</label>
+              <input 
+                type="text" 
+                [(ngModel)]="user().address"
+                [disabled]="!isEditing()"
+                [class.bg-gray-100]="!isEditing()"
+                class="w-full px-4 py-3 border-2 border-purple-300 rounded-lg focus:border-purple-500 outline-none transition">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Ville</label>
+              <input 
+                type="text" 
+                [(ngModel)]="user().city"
+                [disabled]="!isEditing()"
+                [class.bg-gray-100]="!isEditing()"
+                class="w-full px-4 py-3 border-2 border-purple-300 rounded-lg focus:border-purple-500 outline-none transition">
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Pays</label>
+              <input 
+                type="text" 
+                [(ngModel)]="user().country"
+                [disabled]="!isEditing()"
+                [class.bg-gray-100]="!isEditing()"
+                class="w-full px-4 py-3 border-2 border-purple-300 rounded-lg focus:border-purple-500 outline-none transition">
+            </div>
+          </div>
+
+          <div *ngIf="isEditing()" class="flex gap-4 mt-6">
+            <button 
+              (click)="saveProfile()"
+              class="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-8 py-3 rounded-lg font-bold hover:from-green-600 hover:to-emerald-600 transition-all transform hover:scale-105 shadow-lg">
+              ✅ Enregistrer
+            </button>
+            <button 
+              (click)="toggleEdit()"
+              class="bg-gray-300 text-gray-700 px-8 py-3 rounded-lg font-bold hover:bg-gray-400 transition-all">
+              ❌ Annuler
+            </button>
+          </div>
+        </div>
+
+        <!-- Sécurité -->
+        <div *ngIf="activeTab() === 'security'" class="bg-gradient-to-br from-white via-yellow-50 to-orange-50 rounded-xl shadow-lg p-8">
+          <h2 class="text-2xl font-bold text-gray-800 mb-6">🔒 Sécurité du Compte</h2>
+
+          <div class="space-y-6">
+            <div class="bg-gradient-to-r from-purple-100 to-pink-100 rounded-lg p-6">
+              <h3 class="font-bold text-gray-800 mb-2">🔑 Changer le mot de passe</h3>
+              <p class="text-gray-600 text-sm mb-4">Mettez à jour votre mot de passe régulièrement pour sécuriser votre compte</p>
+              <button 
+                (click)="changePassword()"
+                class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-2 rounded-lg font-medium hover:from-purple-700 hover:to-pink-700 transition-all transform hover:scale-105 shadow-md">
+                Modifier le mot de passe
+              </button>
+            </div>
+
+            <div class="bg-gradient-to-r from-orange-100 to-yellow-100 rounded-lg p-6">
+              <h3 class="font-bold text-gray-800 mb-2">📱 Authentification à deux facteurs</h3>
+              <p class="text-gray-600 text-sm mb-4">Ajoutez une couche de sécurité supplémentaire à votre compte</p>
+              <button class="bg-gradient-to-r from-orange-500 to-yellow-500 text-white px-6 py-2 rounded-lg font-medium hover:from-orange-600 hover:to-yellow-600 transition-all transform hover:scale-105 shadow-md">
+                Activer 2FA
+              </button>
+            </div>
+
+            <div class="bg-gradient-to-r from-green-100 to-emerald-100 rounded-lg p-6">
+              <h3 class="font-bold text-gray-800 mb-2">📧 Notifications par email</h3>
+              <p class="text-gray-600 text-sm mb-4">Recevez des alertes sur l'activité de votre compte</p>
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="checkbox" checked class="w-5 h-5 text-purple-600">
+                <span class="text-gray-700">Activer les notifications de sécurité</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Adresses -->
+        <div *ngIf="activeTab() === 'addresses'" class="bg-gradient-to-br from-white via-yellow-50 to-orange-50 rounded-xl shadow-lg p-8">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">📍 Mes Adresses</h2>
+            <button class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-2 rounded-lg font-medium hover:from-purple-700 hover:to-pink-700 transition-all transform hover:scale-105 shadow-md">
+              ➕ Ajouter une adresse
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div *ngFor="let address of savedAddresses()" 
+                 class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg p-6 border-2 border-purple-200 relative">
+              <div *ngIf="address.isDefault" class="absolute top-4 right-4 bg-gradient-to-r from-green-500 to-emerald-500 text-white text-xs px-3 py-1 rounded-full font-bold">
+                ✓ Par défaut
+              </div>
+              
+              <h3 class="font-bold text-gray-800 mb-3">{{ address.label }}</h3>
+              <p class="text-gray-600 text-sm mb-1">{{ address.address }}</p>
+              <p class="text-gray-600 text-sm mb-1">{{ address.city }}</p>
+              <p class="text-gray-600 text-sm mb-4">📞 {{ address.phone }}</p>
+
+              <div class="flex gap-2">
+                <button 
+                  *ngIf="!address.isDefault"
+                  (click)="setDefaultAddress(address.id)"
+                  class="text-sm bg-purple-100 text-purple-600 px-4 py-2 rounded-lg font-medium hover:bg-purple-200 transition">
+                  Définir par défaut
+                </button>
+                <button 
+                  (click)="deleteAddress(address.id)"
+                  class="text-sm bg-red-100 text-red-600 px-4 py-2 rounded-lg font-medium hover:bg-red-200 transition">
+                  Supprimer
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Préférences -->
+        <div *ngIf="activeTab() === 'preferences'" class="bg-gradient-to-br from-white via-yellow-50 to-orange-50 rounded-xl shadow-lg p-8">
+          <h2 class="text-2xl font-bold text-gray-800 mb-6">⚙️ Préférences</h2>
+
+          <div class="space-y-6">
+            <div>
+              <h3 class="font-bold text-gray-800 mb-4">🔔 Notifications</h3>
+              <div class="space-y-3">
+                <label class="flex items-center justify-between p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg cursor-pointer">
+                  <span class="text-gray-700">Promotions et offres spéciales</span>
+                  <input type="checkbox" checked class="w-5 h-5 text-purple-600">
+                </label>
+                <label class="flex items-center justify-between p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg cursor-pointer">
+                  <span class="text-gray-700">Nouveaux produits</span>
+                  <input type="checkbox" checked class="w-5 h-5 text-purple-600">
+                </label>
+                <label class="flex items-center justify-between p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg cursor-pointer">
+                  <span class="text-gray-700">Mises à jour de commandes</span>
+                  <input type="checkbox" checked class="w-5 h-5 text-purple-600">
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-gray-800 mb-4">🌍 Langue et région</h3>
+              <select class="w-full px-4 py-3 border-2 border-purple-300 rounded-lg focus:border-purple-500 outline-none bg-white">
+                <option>Français (Sénégal)</option>
+                <option>English (Senegal)</option>
+              </select>
+            </div>
+
+            <div>
+              <h3 class="font-bold text-gray-800 mb-4">💱 Devise</h3>
+              <select class="w-full px-4 py-3 border-2 border-purple-300 rounded-lg focus:border-purple-500 outline-none bg-white">
+                <option>XOF (Franc CFA)</option>
+                <option>EUR (Euro)</option>
+                <option>USD (Dollar)</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="mt-6 bg-gradient-to-r from-green-500 to-emerald-500 text-white px-8 py-3 rounded-lg font-bold hover:from-green-600 hover:to-emerald-600 transition-all transform hover:scale-105 shadow-lg">
+            💾 Enregistrer les préférences
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

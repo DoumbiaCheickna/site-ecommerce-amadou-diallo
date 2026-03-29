@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 Guide Firebase - Bazin E-commerce</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .alert {
+            background: #ff4444;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .alert h2 {
+            margin-bottom: 10px;
+        }
+        
+        .step {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+        }
+        
+        .step h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        ol {
+            margin-left: 20px;
+            margin-top: 15px;
+        }
+        
+        ol li {
+            margin-bottom: 12px;
+            padding-left: 10px;
+        }
+        
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .success-box {
+            background: #10b981;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        .warning-box {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            color: #92400e;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .link-button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            margin: 10px 10px 10px 0;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .link-button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .checklist {
+            background: #f0fdf4;
+            border: 2px solid #10b981;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        .checklist h3 {
+            color: #059669;
+            margin-bottom: 15px;
+        }
+        
+        .checklist ul {
+            list-style: none;
+        }
+        
+        .checklist li {
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 5px;
+        }
+        
+        .checklist li:before {
+            content: "☐ ";
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+        
+        .highlight {
+            background: #fef3c7;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔥 Configuration Firebase</h1>
+            <p>Guide de déblocage pour Bazin E-commerce</p>
+        </div>
+        
+        <div class="content">
+            <div class="alert">
+                <h2>❌ Problème actuel</h2>
+                <p>Les comptes que vous créez n'apparaissent pas dans Firebase Firestore.</p>
+                <p><strong>Raison:</strong> Authentication ou Firestore Database pas activés/configurés.</p>
+            </div>
+            
+            <!-- ÉTAPE 1 -->
+            <div class="step">
+                <h3><span class="step-number">1</span> Activer Authentication</h3>
+                
+                <ol>
+                    <li>Ouvrez la <a href="https://console.firebase.google.com/" target="_blank" class="highlight">Console Firebase</a></li>
+                    <li>Sélectionnez votre projet <span class="highlight">drop-iibs</span></li>
+                    <li>Dans le menu de gauche, cliquez sur <strong>Authentication</strong></li>
+                    <li>Allez dans l'onglet <strong>"Sign-in method"</strong></li>
+                    <li><strong>Activez "Email/Password"</strong>:
+                        <ul style="margin-top: 10px;">
+                            <li>Cliquez sur la ligne "Email/Password"</li>
+                            <li>Activez le premier interrupteur</li>
+                            <li>Cliquez "Enregistrer"</li>
+                        </ul>
+                    </li>
+                </ol>
+                
+                <a href="https://console.firebase.google.com/project/drop-iibs/authentication/providers" target="_blank" class="link-button">
+                    🔗 Ouvrir Authentication
+                </a>
+            </div>
+            
+            <!-- ÉTAPE 2 -->
+            <div class="step">
+                <h3><span class="step-number">2</span> Créer Firestore Database</h3>
+                
+                <ol>
+                    <li>Dans le menu de gauche, cliquez sur <strong>Firestore Database</strong></li>
+                    <li>Cliquez sur <strong>"Créer une base de données"</strong></li>
+                    <li>Sélectionnez <span class="highlight">"Démarrer en mode test"</span></li>
+                    <li>Choisissez un emplacement proche (ex: <strong>europe-west1</strong> pour l'Europe)</li>
+                    <li>Cliquez <strong>"Activer"</strong></li>
+                    <li>Attendez quelques secondes que la base soit créée</li>
+                </ol>
+                
+                <a href="https://console.firebase.google.com/project/drop-iibs/firestore" target="_blank" class="link-button">
+                    🔗 Ouvrir Firestore
+                </a>
+            </div>
+            
+            <!-- ÉTAPE 3 -->
+            <div class="step">
+                <h3><span class="step-number">3</span> Configurer les règles Firestore</h3>
+                
+                <ol>
+                    <li>Dans Firestore Database, allez à l'onglet <strong>"Règles"</strong></li>
+                    <li><strong>Supprimez tout</strong> le contenu actuel</li>
+                    <li><strong>Copiez-collez</strong> exactement ce code:</li>
+                </ol>
+                
+                <div class="code-block">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Mode développement - Accès total
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}</div>
+                
+                <ol start="4">
+                    <li>Cliquez sur le bouton bleu <strong>"Publier"</strong> en haut</li>
+                </ol>
+                
+                <div class="warning-box">
+                    <strong>⚠️ ATTENTION:</strong> Ces règles sont ouvertes pour le développement. 
+                    En production, utilisez des règles sécurisées (voir plus bas).
+                </div>
+                
+                <a href="https://console.firebase.google.com/project/drop-iibs/firestore/rules" target="_blank" class="link-button">
+                    🔗 Ouvrir les règles
+                </a>
+            </div>
+            
+            <!-- ÉTAPE 4 -->
+            <div class="step">
+                <h3><span class="step-number">4</span> Activer Storage (pour les images)</h3>
+                
+                <ol>
+                    <li>Dans le menu de gauche, cliquez sur <strong>Storage</strong></li>
+                    <li>Cliquez sur <strong>"Commencer"</strong></li>
+                    <li>Acceptez les règles par défaut</li>
+                    <li>Choisissez le même emplacement que Firestore</li>
+                    <li>Cliquez <strong>"Terminé"</strong></li>
+                </ol>
+                
+                <a href="https://console.firebase.google.com/project/drop-iibs/storage" target="_blank" class="link-button">
+                    🔗 Ouvrir Storage
+                </a>
+            </div>
+            
+            <!-- ÉTAPE 5 -->
+            <div class="step">
+                <h3><span class="step-number">5</span> Tester l'application</h3>
+                
+                <ol>
+                    <li><strong>Rafraîchissez votre application</strong> dans le navigateur (F5)</li>
+                    <li>Allez sur <span class="highlight">http://localhost:4200/admin/register</span></li>
+                    <li>Créez un compte admin avec:
+                        <ul style="margin-top: 10px;">
+                            <li>Email: <code>test@bazin.com</code></li>
+                            <li>Mot de passe: <code>test123456</code></li>
+                            <li>Code secret: <code>BAZIN_ADMIN_2024</code></li>
+                        </ul>
+                    </li>
+                    <li>Cliquez sur "Créer le compte"</li>
+                </ol>
+            </div>
+            
+            <!-- VÉRIFICATION -->
+            <div class="step">
+                <h3><span class="step-number">6</span> Vérifier que ça fonctionne</h3>
+                
+                <ol>
+                    <li>Retournez dans <strong>Firebase Console</strong></li>
+                    <li>Allez dans <strong>Authentication</strong> → vous devriez voir votre utilisateur!</li>
+                    <li>Allez dans <strong>Firestore Database</strong> → vous devriez voir une collection <strong>"users"</strong>!</li>
+                    <li>Cliquez sur la collection pour voir les détails de votre compte</li>
+                </ol>
+                
+                <div class="success-box">
+                    <h3>✅ Félicitations!</h3>
+                    <p>Si vous voyez votre utilisateur dans Authentication ET dans Firestore, tout fonctionne correctement!</p>
+                </div>
+            </div>
+            
+            <!-- CHECKLIST -->
+            <div class="checklist">
+                <h3>📋 Checklist de vérification</h3>
+                <ul>
+                    <li>Authentication activée (Email/Password)</li>
+                    <li>Firestore Database créée</li>
+                    <li>Règles Firestore publiées (mode test)</li>
+                    <li>Storage activé</li>
+                    <li>Application rafraîchie (F5)</li>
+                    <li>Compte de test créé</li>
+                    <li>Utilisateur visible dans Authentication</li>
+                    <li>Collection "users" visible dans Firestore</li>
+                </ul>
+            </div>
+            
+            <!-- PROBLÈMES COURANTS -->
+            <div class="step">
+                <h3>🐛 Problèmes courants</h3>
+                
+                <h4 style="margin-top: 20px;">Erreur: "Missing or insufficient permissions"</h4>
+                <p>➡️ Les règles Firestore ne sont pas configurées. Retournez à l'étape 3.</p>
+                
+                <h4 style="margin-top: 20px;">Erreur: "PERMISSION_DENIED"</h4>
+                <p>➡️ Authentication n'est pas activée. Retournez à l'étape 1.</p>
+                
+                <h4 style="margin-top: 20px;">Les données n'apparaissent pas</h4>
+                <p>➡️ Ouvrez F12 dans le navigateur → Console → Regardez les erreurs en rouge.</p>
+                
+                <h4 style="margin-top: 20px;">Comment voir les erreurs dans le navigateur?</h4>
+                <ol style="margin-top: 10px;">
+                    <li>Appuyez sur <strong>F12</strong> pour ouvrir les outils de développement</li>
+                    <li>Allez dans l'onglet <strong>"Console"</strong></li>
+                    <li>Regardez s'il y a des messages en rouge</li>
+                    <li>Copiez le message d'erreur pour mieux comprendre le problème</li>
+                </ol>
+            </div>
+            
+            <!-- LIENS RAPIDES -->
+            <div style="background: #f8f9fa; padding: 30px; border-radius: 10px; margin-top: 30px; text-align: center;">
+                <h3 style="margin-bottom: 20px;">🔗 Liens rapides Firebase Console</h3>
+                <a href="https://console.firebase.google.com/project/drop-iibs" target="_blank" class="link-button">
+                    📊 Vue d'ensemble
+                </a>
+                <a href="https://console.firebase.google.com/project/drop-iibs/authentication/users" target="_blank" class="link-button">
+                    👥 Authentication
+                </a>
+                <a href="https://console.firebase.google.com/project/drop-iibs/firestore/data" target="_blank" class="link-button">
+                    🔥 Firestore
+                </a>
+                <a href="https://console.firebase.google.com/project/drop-iibs/storage" target="_blank" class="link-button">
+                    📁 Storage
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
